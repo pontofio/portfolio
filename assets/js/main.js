@@ -28,7 +28,7 @@
       P.renderHero(content.profile),
       P.renderTimeline(content.timeline),
       P.renderProjects(content.projects, content.projectCategories),
-      P.renderSkills(content.skillGroups),
+      P.renderSkills(content.skillGroups, content.skillsEvolution),
       P.renderEthics(content.ethics),
       P.renderContact(content.contact, contactForm.node)
     );

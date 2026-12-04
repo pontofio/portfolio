@@ -348,8 +348,346 @@ window.Portfolio = window.Portfolio || {};
     ]);
   };
 
+  // Skills Evolution Dynamic Bars Component
+  function renderSkillsEvolution(evolution) {
+    if (!evolution || !Array.isArray(evolution.periods) || evolution.periods.length === 0) {
+      return null;
+    }
+
+    const { skills = [], periods = [] } = evolution;
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentIndex = periods.length - 1;
+    let hasRevealed = prefersReducedMotion;
+    let playTimer = null;
+
+    const getLevelLabel = (pct) => {
+      if (pct < 25) return 'Découverte';
+      if (pct < 45) return 'Notions';
+      if (pct < 65) return 'Intermédiaire';
+      if (pct < 82) return 'Confirmé';
+      return 'Avancé';
+    };
+
+    const playIconSvg =
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const pauseIconSvg =
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+    const playBtn = el('button', {
+      type: 'button',
+      class: 'skills-evo-play-btn',
+      'aria-pressed': 'false',
+      html: `${playIconSvg}<span>Voir l'évolution</span>`
+    });
+
+    const headerTop = el('div', { class: 'skills-evo-header' }, [
+      el('div', { class: 'skills-evo-heading' }, [
+        el('div', { class: 'skills-evo-title-row' }, [
+          el('span', { class: 'skills-evo-live-dot', 'aria-hidden': 'true' }),
+          el('h3', { class: 'skills-evo-title' }, evolution.title || 'Évolution des compétences')
+        ]),
+        evolution.subtitle
+          ? el('p', { class: 'skills-evo-subtitle' }, evolution.subtitle)
+          : null
+      ].filter(Boolean)),
+      playBtn
+    ]);
+
+    // Period selector buttons
+    const periodButtons = periods.map((period, idx) =>
+      el(
+        'button',
+        {
+          type: 'button',
+          class: `skills-evo-period-btn${idx === currentIndex ? ' active' : ''}`,
+          'data-period-index': idx,
+          'aria-pressed': idx === currentIndex ? 'true' : 'false'
+        },
+        period.shortLabel || period.label
+      )
+    );
+
+    const periodTabs = el(
+      'div',
+      { class: 'skills-evo-periods', role: 'group', 'aria-label': 'Périodes du parcours' },
+      periodButtons
+    );
+
+    // Interactive range slider
+    const slider = el('input', {
+      type: 'range',
+      class: 'skills-evo-slider',
+      min: '0',
+      max: String(periods.length - 1),
+      step: '1',
+      value: String(currentIndex),
+      'aria-label': 'Sélectionner une période du parcours'
+    });
+
+    const sliderWrap = el('div', { class: 'skills-evo-slider-wrap' }, [
+      slider
+    ]);
+
+    // Period context banner
+    const periodDateBadge = el('span', { class: 'skills-evo-date-badge' }, '');
+    const periodStageTitle = el('strong', { class: 'skills-evo-stage' }, '');
+    const periodSummaryText = el('p', { class: 'skills-evo-summary' }, '');
+
+    const contextBanner = el('div', { class: 'skills-evo-context', 'aria-live': 'polite' }, [
+      el('div', { class: 'skills-evo-context-top' }, [
+        periodDateBadge,
+        periodStageTitle
+      ]),
+      periodSummaryText
+    ]);
+
+    // Skill progress bars
+    const barRefs = skills.map((skill) => {
+      const pctEl = el('span', { class: 'skill-bar-pct' }, '0%');
+      const levelEl = el('span', { class: 'skill-bar-level' }, '');
+      const deltaEl = el('span', { class: 'skill-bar-delta', 'aria-hidden': 'true' }, '');
+      const fillEl = el('div', {
+        class: `skill-bar-fill skill-bar-fill--${skill.accent || 'primary'}`
+      });
+      const trackEl = el(
+        'div',
+        {
+          class: 'skill-bar-track',
+          role: 'progressbar',
+          'aria-label': skill.label,
+          'aria-valuemin': '0',
+          'aria-valuemax': '100',
+          'aria-valuenow': '0'
+        },
+        [fillEl]
+      );
+
+      const row = el('div', { class: 'skill-bar-item', 'data-skill-id': skill.id }, [
+        el('div', { class: 'skill-bar-head' }, [
+          el('div', { class: 'skill-bar-label-col' }, [
+            el('span', { class: 'skill-bar-name' }, skill.label),
+            skill.detail ? el('span', { class: 'skill-bar-detail' }, skill.detail) : null
+          ].filter(Boolean)),
+          el('div', { class: 'skill-bar-metrics' }, [
+            deltaEl,
+            levelEl,
+            pctEl
+          ])
+        ]),
+        trackEl
+      ]);
+
+      return {
+        skill,
+        row,
+        pctEl,
+        levelEl,
+        deltaEl,
+        fillEl,
+        trackEl,
+        displayedValue: 0,
+        rafId: null
+      };
+    });
+
+    const barsList = el(
+      'div',
+      { class: 'skills-evo-bars' },
+      barRefs.map((ref) => ref.row)
+    );
+
+    const animateValue = (ref, targetVal) => {
+      if (ref.rafId) {
+        cancelAnimationFrame(ref.rafId);
+        ref.rafId = null;
+      }
+
+      if (prefersReducedMotion) {
+        ref.displayedValue = targetVal;
+        ref.pctEl.textContent = `${targetVal}%`;
+        return;
+      }
+
+      const startVal = ref.displayedValue;
+      if (startVal === targetVal) {
+        ref.pctEl.textContent = `${targetVal}%`;
+        return;
+      }
+
+      const duration = 550;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(startVal + (targetVal - startVal) * eased);
+        ref.displayedValue = current;
+        ref.pctEl.textContent = `${current}%`;
+        if (t < 1) {
+          ref.rafId = requestAnimationFrame(step);
+        } else {
+          ref.displayedValue = targetVal;
+          ref.pctEl.textContent = `${targetVal}%`;
+          ref.rafId = null;
+        }
+      };
+
+      ref.rafId = requestAnimationFrame(step);
+    };
+
+    const stopPlayback = () => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      playBtn.classList.remove('is-playing');
+      playBtn.setAttribute('aria-pressed', 'false');
+      playBtn.innerHTML = `${playIconSvg}<span>Voir l'évolution</span>`;
+    };
+
+    const setPeriod = (index, { animate = true } = {}) => {
+      const clamped = Math.max(0, Math.min(periods.length - 1, index));
+      currentIndex = clamped;
+
+      const period = periods[clamped];
+      const prevPeriod = clamped > 0 ? periods[clamped - 1] : null;
+
+      // Update tabs
+      periodButtons.forEach((btn, idx) => {
+        const isActive = idx === clamped;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('is-passed', idx < clamped);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      // Update slider & progress track
+      slider.value = String(clamped);
+      const sliderPct = periods.length > 1 ? (clamped / (periods.length - 1)) * 100 : 100;
+      slider.style.setProperty('--slider-progress', `${sliderPct}%`);
+
+      // Update context banner
+      periodDateBadge.textContent = period.label || period.shortLabel;
+      periodStageTitle.textContent = period.stage || '';
+      periodSummaryText.textContent = period.summary || '';
+
+      // Update bars
+      barRefs.forEach((ref) => {
+        const target = hasRevealed
+          ? Math.max(0, Math.min(100, Number(period.levels?.[ref.skill.id] ?? 0)))
+          : 0;
+        const prevVal = prevPeriod
+          ? Number(prevPeriod.levels?.[ref.skill.id] ?? 0)
+          : null;
+        const delta = prevVal !== null && hasRevealed ? target - prevVal : 0;
+
+        ref.fillEl.style.width = `${target}%`;
+        ref.trackEl.setAttribute('aria-valuenow', String(target));
+        ref.levelEl.textContent = hasRevealed ? getLevelLabel(target) : '';
+
+        if (delta > 0) {
+          ref.deltaEl.textContent = `+${delta}%`;
+          ref.deltaEl.className = 'skill-bar-delta is-positive';
+        } else if (delta < 0) {
+          ref.deltaEl.textContent = `${delta}%`;
+          ref.deltaEl.className = 'skill-bar-delta is-negative';
+        } else {
+          ref.deltaEl.textContent = '';
+          ref.deltaEl.className = 'skill-bar-delta';
+        }
+
+        if (animate && hasRevealed) {
+          animateValue(ref, target);
+        } else {
+          ref.displayedValue = target;
+          ref.pctEl.textContent = `${target}%`;
+        }
+      });
+    };
+
+    const startPlayback = () => {
+      hasRevealed = true;
+      playBtn.classList.add('is-playing');
+      playBtn.setAttribute('aria-pressed', 'true');
+      playBtn.innerHTML = `${pauseIconSvg}<span>Pause</span>`;
+
+      // Restart from beginning if already at last period
+      if (currentIndex >= periods.length - 1) {
+        setPeriod(0, { animate: true });
+      }
+
+      playTimer = setInterval(() => {
+        if (currentIndex < periods.length - 1) {
+          setPeriod(currentIndex + 1, { animate: true });
+        } else {
+          stopPlayback();
+        }
+      }, 1700);
+    };
+
+    // Event listeners
+    periodButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        stopPlayback();
+        hasRevealed = true;
+        setPeriod(idx, { animate: true });
+      });
+    });
+
+    slider.addEventListener('input', (e) => {
+      stopPlayback();
+      hasRevealed = true;
+      setPeriod(Number(e.target.value), { animate: true });
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (playTimer) {
+        stopPlayback();
+      } else {
+        startPlayback();
+      }
+    });
+
+    const container = el('div', { class: 'skills-evolution-card' }, [
+      headerTop,
+      periodTabs,
+      sliderWrap,
+      contextBanner,
+      barsList
+    ]);
+
+    // Initialize text & slider state immediately (bars at 0% until visible)
+    setPeriod(currentIndex, { animate: false });
+
+    // Trigger smooth fill animation when scrolled into view
+    if (!hasRevealed && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasRevealed) {
+              hasRevealed = true;
+              requestAnimationFrame(() => setPeriod(currentIndex, { animate: true }));
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(container);
+    } else {
+      hasRevealed = true;
+      setPeriod(currentIndex, { animate: false });
+    }
+
+    return container;
+  }
+
   // Skills Section
-  window.Portfolio.renderSkills = function renderSkills(skillGroups) {
+  window.Portfolio.renderSkills = function renderSkills(skillGroups, skillsEvolution) {
+    const evolutionWidget = renderSkillsEvolution(skillsEvolution);
+
     // Live Search Filter for Skills
     const searchIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
     const searchInput = el('input', {
@@ -395,15 +733,24 @@ window.Portfolio = window.Portfolio || {};
           li.classList.remove('skill-match');
         }
       });
+
+      if (evolutionWidget) {
+        const barItems = evolutionWidget.querySelectorAll('.skill-bar-item');
+        barItems.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          item.classList.toggle('skill-bar-match', Boolean(q) && text.includes(q));
+        });
+      }
     });
 
     return el('section', { id: 'competences' }, [
       el('p', { class: 'eyebrow' }, '03 /compétences'),
       el('h2', {}, 'Répertoire des Compétences'),
       el('p', { class: 'lead' }, 'Une double compétence à la croisée de la gestion de projet fonctionnelle (MOA) et du socle technique (MOE).'),
+      evolutionWidget,
       searchBar,
       groups,
-    ]);
+    ].filter(Boolean));
   };
 
   // Ethics Section

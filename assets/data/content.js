@@ -203,6 +203,125 @@ window.PORTFOLIO_CONTENT = {
       ]
     }
   ],
+  "skillsEvolution": {
+    "title": "Évolution de mes compétences",
+    "subtitle": "Sélectionnez une étape de mon parcours ou lancez l'animation pour observer la progression de mes domaines clés.",
+    "skills": [
+      {
+        "id": "pilotage",
+        "label": "Pilotage & Gestion de projet (MOA / MOE)",
+        "detail": "Cadrage, cahier des charges, coordination d'équipes, suivi de jalons",
+        "accent": "primary"
+      },
+      {
+        "id": "si-erp",
+        "label": "Systèmes d'Information, ERP & Flux (ETL)",
+        "detail": "Architectures ERP, Talend, Delphi, intégrations & MCO applicatif",
+        "accent": "accent"
+      },
+      {
+        "id": "tech",
+        "label": "Développement & Socle Technique",
+        "detail": "Python, C, Java, WebDev/WinDev, HTML/CSS/JS, Linux & Git",
+        "accent": "primary"
+      },
+      {
+        "id": "secu",
+        "label": "Sécurité SI & Conformité",
+        "detail": "Politiques d'authentification (60+ apps), audits, RGPD & fiscalité",
+        "accent": "accent"
+      },
+      {
+        "id": "change",
+        "label": "Pédagogie & Conduite du changement",
+        "detail": "Vulgarisation, animation d'ateliers, formation & accompagnement métier",
+        "accent": "primary"
+      },
+      {
+        "id": "ingenierie",
+        "label": "Analyse fonctionnelle & Ingénierie",
+        "detail": "Analyse d'impact, ingénierie des exigences, rigueur scientifique",
+        "accent": "accent"
+      }
+    ],
+    "periods": [
+      {
+        "id": "2017-2019",
+        "shortLabel": "2017–2019",
+        "label": "2017 — 2019",
+        "stage": "Classe Préparatoire PCSI / PC · La Salle HEI",
+        "summary": "Construction d'un socle analytique rigoureux, méthode de travail intensive et premiers pas en algorithmique (Bac S ISN).",
+        "levels": {
+          "pilotage": 15,
+          "si-erp": 10,
+          "tech": 30,
+          "secu": 10,
+          "change": 25,
+          "ingenierie": 50
+        }
+      },
+      {
+        "id": "2019-2022",
+        "shortLabel": "2019–2022",
+        "label": "2019 — 2022",
+        "stage": "HEI Lille & L2 Informatique · Université de Lille",
+        "summary": "Approfondissement du socle technique : programmation C & Java, structures de données, Unix/Linux et projets informatiques.",
+        "levels": {
+          "pilotage": 30,
+          "si-erp": 25,
+          "tech": 62,
+          "secu": 25,
+          "change": 35,
+          "ingenierie": 62
+        }
+      },
+      {
+        "id": "2023-2024",
+        "shortLabel": "2023–2024",
+        "label": "2023 — 2024",
+        "stage": "Service Civique · Unis Cité Beauvais",
+        "summary": "Forte montée en pédagogie, vulgarisation technique, inclusion numérique et coordination logistique d'ateliers sur tout l'Oise.",
+        "levels": {
+          "pilotage": 48,
+          "si-erp": 30,
+          "tech": 65,
+          "secu": 35,
+          "change": 80,
+          "ingenierie": 68
+        }
+      },
+      {
+        "id": "2024-2025",
+        "shortLabel": "2024–2025",
+        "label": "2024 — 2025",
+        "stage": "Itii Picardie × Saverglass (Année 1)",
+        "summary": "Immersion SI en entreprise : MCO WinDev/WebDev, cadrage MOA/MOE, analyse d'impact et déploiement de la politique de mots de passe (60+ apps).",
+        "levels": {
+          "pilotage": 72,
+          "si-erp": 68,
+          "tech": 74,
+          "secu": 75,
+          "change": 86,
+          "ingenierie": 80
+        }
+      },
+      {
+        "id": "2025-2026",
+        "shortLabel": "Aujourd'hui",
+        "label": "2025 — Aujourd'hui",
+        "stage": "Saverglass × Itii Picardie · Pilotage SI",
+        "summary": "Pilotage du déploiement ERP international (Ibérica), interfaçage Talend/Delphi, conformité fiscale et double compétence MOA/MOE confirmée.",
+        "levels": {
+          "pilotage": 88,
+          "si-erp": 85,
+          "tech": 78,
+          "secu": 84,
+          "change": 92,
+          "ingenierie": 88
+        }
+      }
+    ]
+  },
   "skillGroups": [
     {
       "icon": "📋",
