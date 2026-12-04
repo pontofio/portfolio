@@ -1,25 +1,52 @@
 window.PORTFOLIO_CONTENT = {
   "profile": {
-    "name": "Fiona Pontoparia",
+    "name": "Fiona Ponto",
     "subtitle": "Apprentie Cheffe de Projet Études et Développement",
-    "status": "À l'écoute d'opportunités · Alternance Ingénieure",
+    "status": "En poste · Saverglass × Cnam Hauts-de-France",
     "bio": "À l'interface entre les besoins métiers et les équipes techniques, je pilote le cycle de vie des projets applicatifs, du cadrage initial jusqu'au déploiement opérationnel.",
     "location": "Beauvais et ses alentours · Permis B et A1",
     "email": "pontofiona@gmail.com",
     "photo": "assets/img/selfi.jpg",
     "stats": [
-      { "value": "3+ ans", "label": "Parcours SI & IT" },
-      { "value": "60+", "label": "Applications sécurisées" },
-      { "value": "MOA / MOE", "label": "Double compétence" }
+      {
+        "value": "3+ ans",
+        "label": "Parcours SI & IT"
+      },
+      {
+        "value": "60+",
+        "label": "Applications sécurisées"
+      },
+      {
+        "value": "MOA / MOE",
+        "label": "Double compétence"
+      }
     ]
   },
   "nav": [
-    { "target": "accueil", "label": "Accueil" },
-    { "target": "parcours", "label": "Parcours" },
-    { "target": "projets", "label": "Projets" },
-    { "target": "competences", "label": "Compétences" },
-    { "target": "ethique", "label": "Éthique & RSE" },
-    { "target": "contact", "label": "Contact" }
+    {
+      "target": "accueil",
+      "label": "Accueil"
+    },
+    {
+      "target": "parcours",
+      "label": "Parcours"
+    },
+    {
+      "target": "projets",
+      "label": "Projets"
+    },
+    {
+      "target": "competences",
+      "label": "Compétences"
+    },
+    {
+      "target": "ethique",
+      "label": "Éthique & RSE"
+    },
+    {
+      "target": "contact",
+      "label": "Contact"
+    }
   ],
   "timeline": [
     {
@@ -96,11 +123,26 @@ window.PORTFOLIO_CONTENT = {
     }
   ],
   "projectCategories": [
-    { "id": "all", "label": "Tous" },
-    { "id": "si", "label": "Gestion de projet & SI" },
-    { "id": "sec", "label": "Sécurité SI" },
-    { "id": "dev", "label": "Développement Web" },
-    { "id": "aca", "label": "Académique" }
+    {
+      "id": "all",
+      "label": "Tous"
+    },
+    {
+      "id": "si",
+      "label": "Gestion de projet & SI"
+    },
+    {
+      "id": "sec",
+      "label": "Sécurité SI"
+    },
+    {
+      "id": "dev",
+      "label": "Développement Web"
+    },
+    {
+      "id": "aca",
+      "label": "Académique"
+    }
   ],
   "projects": [
     {
@@ -111,9 +153,9 @@ window.PORTFOLIO_CONTENT = {
       "ext": ".app",
       "title": "Déploiement ERP international (Ibérica)",
       "shortDesc": "Saverglass - Filiale Portugal & Espagne",
-      "tag": "Saverglass - Déploiement en cours",
-      "statusBadge": "En cours · 75%",
-      "desc": "<div class='modal-block'><h4 class='modal-subtitle'>Contexte & Enjeux</h4><p>La filiale portugaise de Saverglass (gestion Portugal et Espagne) utilisait historiquement un ERP local distinct du groupe. Cette situation entraînait une double saisie systématique des commandes, des risques d'erreurs et des pertes de productivité.</p></div><div class='modal-block'><h4 class='modal-subtitle'>Contrainte fiscale & Solution</h4><p>Face à l'obligation légale portugaise d'émettre les factures via un logiciel certifié par l'État, mise en place d'une <strong>architecture hybride</strong> : gestion unifiée dans l'ERP interne groupe, puis interfaçage automatisé des flux de données vers le progiciel certifiant.</p></div><div class='modal-block'><h4 class='modal-subtitle'>Rôle & Actions menées</h4><ul class='modal-list'><li>Recueil, cadrage et formalisation des besoins auprès des équipes métiers locales.</li><li>Interface continue MOA / MOE entre les utilisateurs et les développeurs.</li><li>Coordination et suivi des développements (points quotidiens et hebdomadaires).</li><li>Capitalisation méthodologique et montée en compétences pour le Projet de Fin d'Études (PFE).</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Environnement & Outils</h4><ul class='modal-list'><li><strong>Technologies :</strong> Delphi (ERP groupe), Talend (ETL / flux de données).</li><li><strong>Gestion & Pilotage :</strong> Outil interne de suivi des demandes (maintenu par le pôle), suite Google Workspace.</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Résultats & Livrables</h4><ul class='modal-list'><li>Avancement global : <strong>75 %</strong>.</li><li>Mise en production (MEP) : Planifiée pour le <strong>3 novembre</strong>.</li><li>Gains : Suppression des doubles saisies, sécurisation des flux et conformité fiscale totale.</li></ul></div><p style='font-size:0.75rem; color:var(--ink-soft); margin-top:1.5rem; opacity:0.8;'>Illustration : Photo d'environnement industriel</p>",
+      "tag": "Saverglass - MEP Lot 2 · Lot 3 en cours",
+      "statusBadge": "MEP Lot 2 · Lot 3 en cours",
+      "desc": "<div class='modal-block'><h4 class='modal-subtitle'>Contexte & Enjeux</h4><p>La filiale portugaise de Saverglass (gestion Portugal et Espagne) utilisait historiquement un ERP local distinct du groupe. Cette situation entraînait une double saisie systématique des commandes, des risques d'erreurs et des pertes de productivité.</p></div><div class='modal-block'><h4 class='modal-subtitle'>Contrainte fiscale & Solution</h4><p>Face à l'obligation légale portugaise d'émettre les factures via un logiciel certifié par l'État, mise en place d'une <strong>architecture hybride</strong> : gestion unifiée dans l'ERP interne groupe, puis interfaçage automatisé des flux de données vers le progiciel certifiant.</p></div><div class='modal-block'><h4 class='modal-subtitle'>Rôle & Actions menées</h4><ul class='modal-list'><li>Recueil, cadrage et formalisation des besoins auprès des équipes métiers locales.</li><li>Interface continue MOA / MOE entre les utilisateurs et les développeurs.</li><li>Coordination et suivi des développements (points quotidiens et hebdomadaires).</li><li>Capitalisation méthodologique et montée en compétences pour le Projet de Fin d'Études (PFE).</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Environnement & Outils</h4><ul class='modal-list'><li><strong>Technologies :</strong> Delphi (ERP groupe), Talend (ETL / flux de données).</li><li><strong>Gestion & Pilotage :</strong> Outil interne de suivi des demandes (maintenu par le pôle), suite Google Workspace.</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Résultats & Livrables</h4><ul class='modal-list'><li><strong>Lot 2 :</strong> Mise en production (MEP) effectuée avec succès.</li><li><strong>Lot 3 :</strong> Déploiement en cours.</li><li>Gains : Suppression des doubles saisies, sécurisation des flux et conformité fiscale totale.</li></ul></div><p style='font-size:0.75rem; color:var(--ink-soft); margin-top:1.5rem; opacity:0.8;'>Illustration : Photo d'environnement industriel</p>",
       "image": "assets/img/erp.jpg",
       "stack": [
         "Gestion de projet",
@@ -153,7 +195,7 @@ window.PORTFOLIO_CONTENT = {
       "title": "Credit Application Form",
       "shortDesc": "Saverglass - Onboarding prospects & ERP",
       "tag": "Saverglass - Application Web",
-      "statusBadge": "En production",
+      "statusBadge": "Déployé en production",
       "desc": "<div class='modal-block'><h4 class='modal-subtitle'>Contexte & Enjeux</h4><p>Digitalisation du processus d'acquisition client : diffusion de formulaires aux clients afin de collecter leurs informations et les intégrer automatiquement en tant que prospects qualifiés dans l'ERP groupe via Eloqua.</p></div><div class='modal-block'><h4 class='modal-subtitle'>Rôle & Actions menées</h4><ul class='modal-list'><li>Analyse des besoins métiers et refonte des processus fonctionnels associés.</li><li>Développement et adaptation des fonctionnalités du formulaire en WebDev.</li><li>Étude de faisabilité et cadrage de l'intégration de <strong>DocuSign</strong> pour répondre aux obligations légales de signature électronique (notamment sur la zone USA).</li><li>Vérification de la cohérence des flux de données entre le portail web, Eloqua et l'ERP.</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Environnement & Outils</h4><ul class='modal-list'><li><strong>Technologies :</strong> WebDev, Eloqua, DocuSign, ERP groupe.</li></ul></div><div class='modal-block'><h4 class='modal-subtitle'>Résultats & Livrables</h4><ul class='modal-list'><li>Automatisation de l'onboarding commercial et suppression des saisies manuelles.</li><li>Alignement avec les exigences réglementaires internationales de signature.</li></ul></div>",
       "image": "assets/img/CreditApp.png",
       "stack": [
@@ -252,12 +294,12 @@ window.PORTFOLIO_CONTENT = {
         "stage": "Classe Préparatoire PCSI / PC · La Salle HEI",
         "summary": "Construction d'un socle analytique rigoureux, méthode de travail intensive et premiers pas en algorithmique (Bac S ISN).",
         "levels": {
-          "pilotage": 15,
-          "si-erp": 10,
+          "pilotage": 0,
+          "si-erp": 0,
           "tech": 30,
-          "secu": 10,
-          "change": 25,
-          "ingenierie": 50
+          "secu": 4,
+          "change": 20,
+          "ingenierie": 40
         }
       },
       {
@@ -267,12 +309,12 @@ window.PORTFOLIO_CONTENT = {
         "stage": "HEI Lille & L2 Informatique · Université de Lille",
         "summary": "Approfondissement du socle technique : programmation C & Java, structures de données, Unix/Linux et projets informatiques.",
         "levels": {
-          "pilotage": 30,
-          "si-erp": 25,
-          "tech": 62,
-          "secu": 25,
-          "change": 35,
-          "ingenierie": 62
+          "pilotage": 20,
+          "si-erp": 5,
+          "tech": 40,
+          "secu": 10,
+          "change": 20,
+          "ingenierie": 45
         }
       },
       {
@@ -282,25 +324,25 @@ window.PORTFOLIO_CONTENT = {
         "stage": "Service Civique · Unis Cité Beauvais",
         "summary": "Forte montée en pédagogie, vulgarisation technique, inclusion numérique et coordination logistique d'ateliers sur tout l'Oise.",
         "levels": {
-          "pilotage": 48,
-          "si-erp": 30,
-          "tech": 65,
-          "secu": 35,
-          "change": 80,
-          "ingenierie": 68
+          "pilotage": 45,
+          "si-erp": 5,
+          "tech": 40,
+          "secu": 10,
+          "change": 50,
+          "ingenierie": 45
         }
       },
       {
         "id": "2024-2025",
-        "shortLabel": "2024–2025",
-        "label": "2024 — 2025",
+        "shortLabel": "2024–2027",
+        "label": "2024 — 2027",
         "stage": "Itii Picardie × Saverglass (Année 1)",
         "summary": "Immersion SI en entreprise : MCO WinDev/WebDev, cadrage MOA/MOE, analyse d'impact et déploiement de la politique de mots de passe (60+ apps).",
         "levels": {
           "pilotage": 72,
-          "si-erp": 68,
+          "si-erp": 70,
           "tech": 74,
-          "secu": 75,
+          "secu": 70,
           "change": 86,
           "ingenierie": 80
         }
@@ -309,7 +351,7 @@ window.PORTFOLIO_CONTENT = {
         "id": "2025-2026",
         "shortLabel": "Aujourd'hui",
         "label": "2025 — Aujourd'hui",
-        "stage": "Saverglass × Itii Picardie · Pilotage SI",
+        "stage": "Saverglass × Cnam Hauts-de-France · Pilotage SI",
         "summary": "Pilotage du déploiement ERP international (Ibérica), interfaçage Talend/Delphi, conformité fiscale et double compétence MOA/MOE confirmée.",
         "levels": {
           "pilotage": 88,
